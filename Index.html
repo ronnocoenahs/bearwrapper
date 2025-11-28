@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tesla Launcher</title>
+    <style>
+        /* 1. Reset and Dark Theme (Matches Tesla UI) */
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+        }
+
+        /* 2. Grid Layout for App Icons */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 800px;
+            margin-top: 40px;
+        }
+
+        /* 3. The "App" Button Styling */
+        .app-card {
+            background-color: #1e1e1e;
+            border-radius: 15px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-decoration: none; /* Removes underline from links */
+            color: white;
+        }
+
+        .app-card:active {
+            transform: scale(0.95);
+            background-color: #333;
+        }
+
+        /* Specific Colors for branding (Optional) */
+        .plex { border-bottom: 4px solid #e5a00d; }
+        .hbo { border-bottom: 4px solid #5d2598; }
+        .disney { border-bottom: 4px solid #113ccf; }
+        
+        /* 4. Footer/Instructions */
+        .footer {
+            margin-top: auto;
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TESLA LAUNCHER</h1>
+
+    [attachment_0](attachment)
+
+    <div class="app-grid">
+        <div class="app-card plex" onclick="goFullScreen('https://app.plex.tv')">
+            PLEX
+        </div>
+
+        <div class="app-card hbo" onclick="goFullScreen('https://play.hbomax.com')">
+            HBO MAX
+        </div>
+
+        <div class="app-card disney" onclick="goFullScreen('https://www.disneyplus.com')">
+            DISNEY+
+        </div>
+        
+        <a href="https://google.com" class="app-card">
+            GOOGLE<br><span style="font-size:0.7rem">(Standard Mode)</span>
+        </a>
+    </div>
+
+    <div class="footer">
+        tap an icon to launch in full screen
+    </div>
+
+    <script>
+        /**
+         * The Full Screen Redirect Logic
+         * This forces the Tesla browser to hand off the URL to the full-screen container.
+         */
+        function goFullScreen(targetUrl) {
+            // We verify the URL is valid
+            if(!targetUrl) return;
+
+            // The 'redirect hack': pointing to youtube.com/redirect tells the car 
+            // to open the full-screen YouTube app context, then YouTube passes 
+            // the user to the 'q' parameter.
+            const exploitUrl = "https://www.youtube.com/redirect?q=" + targetUrl;
+            
+            // Navigate
+            window.location.href = exploitUrl;
+        }
+    </script>
+
+</body>
+</html>
